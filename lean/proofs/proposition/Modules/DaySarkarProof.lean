@@ -2191,7 +2191,7 @@ theorem compress (s : Finset (Fin m)) (hf : flat K s) (hu : s.Nonempty → u ∈
     homCount J K ≤ homCount J D + k^3 * exceptionBound k m * fuel K s u := by
   generalize hL : fuel K s u = L
   induction L using Nat.strong_induction_on generalizing K s u with
-  | ind L ih =>
+  | h L ih =>
     by_cases hne : s.Nonempty
     swap
     · rw [Finset.not_nonempty_iff_eq_empty.mp hne]
